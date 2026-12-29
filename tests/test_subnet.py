@@ -36,6 +36,13 @@ class TestArcanumVerifyNet(unittest.TestCase):
         resp = VerifyResponse(challenge_id="wrong-id", valid=True, verdict="ALLOW")
         self.assertEqual(score_response(ch, resp), 0.0)
 
+    def test_mock_miner_processes_all_rounds(self) -> None:
+        from miner import run_mock_miner
+        res = run_mock_miner(rounds=15, seed=3000)
+        self.assertTrue(res["ok"])
+        self.assertEqual(res["rounds_processed"], 15)
+        self.assertEqual(res["allow"] + res["reject_or_skip"], 15)
+
 
 if __name__ == "__main__":
     unittest.main()
