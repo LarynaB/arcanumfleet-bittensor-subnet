@@ -1,5 +1,6 @@
 # Arcanum VerifyNet — 2026 Bittensor Global Hackathon (Unified 3-Layer Stack)
 
+- **Live Bittensor Testnet NetUID:** **`827`** (`--network test`, validator & miner hotkeys registered)
 - **Live Web Simulator:** https://arcanumfleet.tech/verifynet.html
 - **Public Repository:** https://github.com/LarynaB/arcanumfleet-bittensor-subnet
 

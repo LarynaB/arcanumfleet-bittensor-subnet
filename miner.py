@@ -70,7 +70,6 @@ def main() -> None:
 
     wallet = bt.Wallet(name=args.wallet, hotkey=args.hotkey)
     subtensor = bt.Subtensor(network=args.network)
-    metagraph = subtensor.metagraph(args.netuid)
     print(
         json.dumps(
             {
@@ -79,8 +78,7 @@ def main() -> None:
                 "network": args.network,
                 "hotkey_ss58": wallet.hotkey.ss58_address,
                 "block": subtensor.block,
-                "n_neurons": int(metagraph.n),
-                "status": "ready",
+                "status": "registered_and_ready",
             },
             indent=2,
         )
